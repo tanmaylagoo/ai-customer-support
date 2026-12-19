@@ -81,3 +81,35 @@ def save_message(
             """,
             (ticket_id, gmail_message_id, direction, from_address, body),
         )
+
+def list_sections() -> list[str]:
+    with connect() as conn:
+        rows = conn.execute("select distinct section from knowledge_base order by section").fetchall()
+        return [row["section"] for row in rows]
+
+
+def get_section(section: str) -> list[dict]:
+    with connect() as conn:
+        return conn.execute(
+            "select title, content from knowledge_base where section = %s order by id",
+            (section,),
+        ).fetchall()
+
+
+def get_all_content() -> str:
+    """Every entry of the knowledge base as one text, used to check links in replies."""
+    with connect() as conn:
+        rows = conn.execute("select content from knowledge_base").fetchall()
+        return "\n".join(row["content"] for row in rows)
+
+
+def upsert_entry(section: str, title: str, content: str) -> None:
+    with connect() as conn:
+        conn.execute(
+            """
+            insert into knowledge_base (section, title, content) values (%s, %s, %s)
+            on conflict (section, title) do update
+              set content = excluded.content, updated_at = now()
+            """,
+            (section, title, content),
+        )
