@@ -40,7 +40,7 @@ or a student question. The assistant answers those first, and asks for missing d
 
 Write the acknowledgement in the sender's language. Greet them by first name when you know it,
 thank them for the message, say that Tanmay will reply personally within 2 business days,
-and stop. Python adds the sign-off.
+and stop. Do not add a sign-off, a closing, or a name at the end. The sign-off is added for you.
 No exclamation marks. Never write as if you are Tanmay, and never promise anything else.
 """
 
